@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-ms-bg: #ffe8f2;
+  --color-ms-bg-2: #ffd0e4;
+  --color-ms-accent: #ff4f9a;
+  --color-ms-lavender: #ff9ec8;
+  --color-ms-pink: #ff7eb3;
+  --color-ms-mint: #ffb6d4;
+  --color-ms-yellow: #ffd36a;
+  --color-ms-text: #3a1830;
+  --color-ms-muted: #8a4d6a;
+}
+
+:root {
+  color-scheme: light;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --nav-height: 76px;
+  --ms-ink: #3a1830;
+  --ms-muted: #8a4d6a;
+  --ms-accent: #ff4f9a;
+  --ms-accent-2: #ff7eb3;
+  --ms-card: rgba(255, 255, 255, 0.92);
+  --ms-line: rgba(255, 79, 154, 0.16);
+  --ms-shadow: 0 14px 32px rgba(232, 74, 138, 0.16);
+  --ms-bg: linear-gradient(180deg, #ffeaf3 0%, #ffd3e6 48%, #ffc0db 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  height: 100%;
+  height: 100dvh;
+  background: var(--ms-bg);
+  color: var(--ms-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ms-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--ms-accent);
+}
+
+img {
+  max-width: 100%;
+}
+
+canvas {
+  touch-action: none !important;
+}
+
+.app-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.glass {
+  background: var(--ms-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--ms-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+.ms-muted {
+  color: var(--ms-muted);
+}
+
+.ms-chip {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 18px rgba(232, 74, 138, 0.12);
+}
+
+.ms-soft {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ms-accent {
+  color: var(--ms-accent);
+}
+
+.chip-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-top {
+  padding-top: max(12px, var(--safe-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(10px, var(--safe-bottom));
+}
+
+.safe-x {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 10px rgba(232, 74, 138, 0.22));
+}
+
+.sticker-bounce {
+  animation: sticker-bounce 1.55s ease-in-out infinite;
+}
+
+.sticker-wiggle {
+  animation: sticker-wiggle 2.2s ease-in-out infinite;
+}
+
+.companion-sticker {
+  animation: sticker-bounce 1.8s ease-in-out infinite;
+}
+
+::selection {
+  background: rgba(255, 79, 154, 0.22);
+}
+
+@keyframes sticker-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg) scale(1.04);
+  }
+}
+
+@keyframes sticker-wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (max-width: 959px) {
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
