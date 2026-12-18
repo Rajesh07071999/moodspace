@@ -35,3 +35,4 @@ Open the preview URL in Chrome or Safari. MoodSpace is a Progressive Web App: us
 2. Tap Share, then **Add to Home Screen**.
 
 Installed MoodSpace uses standalone display, so it opens without browser navigation controls.
+# moodspace
